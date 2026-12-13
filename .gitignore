@@ -1,0 +1,19 @@
+# 本机业务数据与凭据：绝不入库
+leads/
+*.xlsx
+xanthate-leadgen*
+HS*.html
+
+# 临时与构建产物
+.tmp/
+.shots/
+.probe/
+*.log
+desktop/node_modules/
+desktop/dist/
+desktop/release/
+desktop/.npm-cache/
+
+# 系统文件
+.DS_Store
+Thumbs.db

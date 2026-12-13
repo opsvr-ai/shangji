@@ -1,0 +1,59 @@
+appId: com.greentag.leadops
+productName: 商机运营台
+copyright: Copyright © 2026 Tianjin Greentag Technology Co., Ltd.
+
+directories:
+  output: release
+  buildResources: build
+
+files:
+  - dist/**/*
+  - package.json
+  - '!**/*.map'
+
+asar: true
+npmRebuild: false
+
+win:
+  icon: build/icon.png
+  target:
+    - target: nsis
+      arch:
+        - x64
+  artifactName: ${productName}-${version}-setup.${ext}
+
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 商机运营台
+  deleteAppDataOnUninstall: false
+  include: build/installer.nsh
+
+mac:
+  icon: build/icon.icns
+  category: public.app-category.business
+  minimumSystemVersion: '13.0'
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+    - target: zip
+      arch:
+        - x64
+        - arm64
+  artifactName: ${productName}-${version}-${arch}.${ext}
+  hardenedRuntime: true
+  gatekeeperAssess: false
+  entitlements: build/entitlements.mac.plist
+  entitlementsInherit: build/entitlements.mac.plist
+  extendInfo:
+    NSHumanReadableCopyright: Copyright © 2026 Tianjin Greentag Technology Co., Ltd.
+    LSMinimumSystemVersion: '13.0'
+
+dmg:
+  title: ${productName} ${version}
+  icon: build/icon.icns
